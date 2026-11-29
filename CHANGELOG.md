@@ -4,6 +4,15 @@ All notable changes to BareBlog are listed here. From 1.0.0 on, a release that c
 settings, the layout of a blog or the commands in a way that a blog must follow is a new major
 version.
 
+## [1.1.2] - 2026-11-29
+
+BareBlog needs BareDOM 4.17.0.
+
+### Changed
+
+- **Code blocks wrap long lines.** Before, a line wider than the block made the block scroll
+  sideways. This holds for the code under a live example too.
+
 ## [1.1.1] - 2026-11-20
 
 BareBlog needs BareDOM 4.17.0.
