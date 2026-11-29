@@ -135,8 +135,12 @@
            {:start (when (not= 1 start) start)}
            (map item items)))
 
+(def ^:private code-attrs
+  "Every code block has a button to copy it and folds long lines instead of scrolling."
+  {:show-copy true :wrap true})
+
 (defn- code [{:keys [language text]}]
-  (element :x-code {:language language :show-copy true} [text]))
+  (element :x-code (assoc code-attrs :language language) [text]))
 
 (defn- live [{:keys [text height]}]
   [:div {:class "live"}
@@ -147,7 +151,7 @@
              :style   (when height (str "height:" height "px"))
              :srcdoc  (live/document text height)}
             [])
-   [:x-code {:language "html" :show-copy true} text]])
+   [:x-code (assoc code-attrs :language "html") text]])
 
 (defn- divider [_]
   [:hr])

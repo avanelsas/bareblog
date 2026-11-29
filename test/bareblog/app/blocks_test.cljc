@@ -113,11 +113,11 @@
                              :items [{:blocks [{:kind :plain :content ["three"]}]}]})))))
 
 (deftest code-test
-  (testing "code is an x-code with its language and a button to copy it"
-    (is (= [:x-code {:language "js" :show-copy true} "const a = 1;\n"]
+  (testing "code is an x-code with its language, a button to copy it and wrapped lines"
+    (is (= [:x-code {:language "js" :show-copy true :wrap true} "const a = 1;\n"]
            (blocks/template (:code examples)))))
   (testing "code with no language names none"
-    (is (= [:x-code {:show-copy true} "plain"] (blocks/template {:kind :code :text "plain"})))))
+    (is (= [:x-code {:show-copy true :wrap true} "plain"] (blocks/template {:kind :code :text "plain"})))))
 
 (deftest live-test
   (let [code "<x-icon name=\"star\"></x-icon>\n"]
@@ -128,7 +128,7 @@
                         :title   "A live example"
                         :sandbox "allow-scripts"
                         :srcdoc  (live/document code nil)}]
-              [:x-code {:language "html" :show-copy true} code]]
+              [:x-code {:language "html" :show-copy true :wrap true} code]]
              (blocks/template (:live examples)))))
     (testing "a live block with a height gives its frame that height, and a document that keeps it"
       (is (= [:div {:class "live"}
@@ -137,7 +137,7 @@
                         :sandbox "allow-scripts"
                         :style   "height:300px"
                         :srcdoc  (live/document code 300)}]
-              [:x-code {:language "html" :show-copy true} code]]
+              [:x-code {:language "html" :show-copy true :wrap true} code]]
              (blocks/template (assoc (:live examples) :height 300)))))))
 
 (deftest divider-test
