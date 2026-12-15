@@ -4,6 +4,17 @@ All notable changes to BareBlog are listed here. From 1.0.0 on, a release that c
 settings, the layout of a blog or the commands in a way that a blog must follow is a new major
 version.
 
+## [1.2.0] - 2026-12-15
+
+BareBlog needs BareDOM 4.17.0.
+
+### Added
+
+- **A picture can stand beside the text.** An image that opens a paragraph stands at its
+  left, and one that ends it at its right, with the text running along it and on into the
+  paragraphs after it. Only a picture wider than 160 pixels does this: a smaller one stays in
+  its line. Below 640 pixels the picture is shown across the text instead.
+
 ## [1.1.2] - 2026-11-29
 
 BareBlog needs BareDOM 4.17.0.
