@@ -6,7 +6,7 @@ version.
 
 ## [1.2.0] - 2026-12-15
 
-BareBlog needs BareDOM 4.17.0.
+BareBlog needs BareDOM 4.22.0.
 
 ### Added
 
