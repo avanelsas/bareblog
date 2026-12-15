@@ -24,8 +24,22 @@
 (defn- link [{:keys [href title rel target content]}]
   (element :a {:href href :title title :rel rel :target target} (children content)))
 
-(defn- image [{:keys [src alt width height]}]
-  (element :img {:src src :alt alt :width width :height height} []))
+(def ^:private beside-width
+  "The width in pixels that an image at the start or the end of a paragraph must pass to stand
+   beside the text. A smaller one stays in its line."
+  160)
+
+(defn beside?
+  "True when `x`, a thing in a paragraph, is an image that stands beside the text: it is at
+   its start or its end, which only an image is, and wider than `beside-width`."
+  [x]
+  (let [{:keys [side width]} (when (map? x) x)]
+    (boolean (and side width (> width beside-width)))))
+
+(defn- image [{:keys [src alt width height side] :as x}]
+  (element :img
+           {:class (when (beside? x) (name side)) :src src :alt alt :width width :height height}
+           []))
 
 (defn- line-break [_]
   [:br])
@@ -85,8 +99,11 @@
     x
     ((or (inlines (:kind x)) (throw (no-template "content" x))) x)))
 
-(defn- text [{:keys [content]}]
-  (into [:p] (children content)))
+(defn- text
+  "A paragraph, with an image that stands beside its text first, so that the text runs along
+   it from its first line."
+  [{:keys [content]}]
+  (into [:p] (children (sort-by (complement beside?) content))))
 
 (defn- heading [{:keys [level content]}]
   (into [(keyword (str "h" level))] (children content)))

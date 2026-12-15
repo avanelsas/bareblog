@@ -780,6 +780,39 @@ x-collapse.series::part(chevron) {
   height: auto;
 }
 
+/* An image at the start or the end of a paragraph stands beside the text, which runs along it
+   and on into the paragraphs after it. A block that stands apart from the running text starts
+   below it. A narrow window shows it across the text, and a note keeps it in its line. */
+@media (min-width: 641px) {
+  .post-blocks img:is(.start, .end):not(.sidenote img, .footnotes img) {
+    max-width: 40%;
+    margin-block: 0.3rem var(--x-space-md, 1rem);
+    border-radius: var(--x-radius-md, 0.75rem);
+  }
+
+  .post-blocks img.start:not(.sidenote img, .footnotes img) {
+    float: inline-start;
+    margin-inline-end: var(--x-space-xl, 1.5rem);
+  }
+
+  .post-blocks img.end:not(.sidenote img, .footnotes img) {
+    float: inline-end;
+    margin-inline-start: var(--x-space-xl, 1.5rem);
+  }
+
+  .post-blocks > :is(h1, h2, h3, h4, h5, h6, figure, x-code, x-table, hr, .live, .footnotes) {
+    clear: both;
+  }
+}
+
+@media (max-width: 640px) {
+  .post-blocks img:is(.start, .end):not(.sidenote img, .footnotes img) {
+    display: block;
+    margin: 0 auto var(--x-space-md, 1rem);
+    border-radius: var(--x-radius-md, 0.75rem);
+  }
+}
+
 .post-blocks blockquote {
   margin-left: 0;
   margin-right: 0;

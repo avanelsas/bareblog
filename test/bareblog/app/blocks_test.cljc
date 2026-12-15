@@ -93,6 +93,18 @@
   (testing "an image with a size has its width and height"
     (is (= [:p [:img {:src "a.png" :alt "a map" :width 64 :height 32}]]
            (blocks/template {:kind :text :content [{:kind :image :src "a.png" :alt "a map" :width 64 :height 32}]}))))
+  (testing "an image wider than the limit at the start or the end stands beside the text, first"
+    (is (= [:p [:img {:class "end" :src "a.png" :alt "a map" :width 400 :height 300}] "Here. "]
+           (blocks/template {:kind :text
+                             :content ["Here. " {:kind :image :src "a.png" :alt "a map"
+                                                 :width 400 :height 300 :side :end}]}))))
+  (testing "an image of the limit or less stays in its line"
+    (is (= [:p "Here. " [:img {:src "a.png" :alt "a map" :width 160 :height 30}]]
+           (blocks/template {:kind :text
+                             :content ["Here. " {:kind :image :src "a.png" :alt "a map"
+                                                 :width 160 :height 30 :side :end}]}))))
+  (testing "an image whose size is not known stays in its line"
+    (is (not (blocks/beside? {:kind :image :side :start}))))
   (testing "an unknown block is a paragraph with its plain text"
     (is (= [:p "A list of things to do."] (blocks/template (:unknown examples))))))
 

@@ -26,6 +26,11 @@
 
        {:kind :photo :src \"harbour.jpg\" :alt \"The harbour at dawn\" :caption \"Lisbon, at six\"}
 
+   An image that opens a paragraph of text stands at its `:start`, and one that ends it at its
+   `:end`.
+
+       {:kind :image :src \"tram.jpg\" :alt \"A tram\" :side :start}
+
    A text says two things of itself that are no blocks. A heading of the first level that
    opens it is its title. A last paragraph of nothing but tags, as `#travel #x-code`, names
    its tags, and `retagged` writes that paragraph anew."
@@ -121,8 +126,46 @@
     (cond-> (assoc (image picture) :kind :photo)
       (not (str/blank? title)) (assoc :caption title))))
 
+(defn- blank? [x]
+  (and (string? x) (str/blank? x)))
+
+(defn- image? [x]
+  (= :image (:kind x)))
+
+(defn- words?
+  "True when `x` is text that is not blank, or holds some."
+  [x]
+  (if (string? x)
+    (not (str/blank? x))
+    (boolean (some words? (:content x)))))
+
+(defn- filled-index
+  "The index `i` of `x` when it is no blank text, or else nil."
+  [i x]
+  (when-not (blank? x) i))
+
+(defn- mark-side
+  "The `content` with the image at the index `i` marked as standing on `side`, when there is
+   one there."
+  [content i side]
+  (if (image? (get content i))
+    (update content i assoc :side side)
+    content))
+
+(defn- sides
+  "The `content` of a paragraph with an image that opens it marked `:start`, and one that ends
+   it marked `:end`. A paragraph of images and no words marks none."
+  [content]
+  (let [content (vec content)
+        filled  (keep-indexed filled-index content)]
+    (if (some words? content)
+      (-> content
+          (mark-side (first filled) :start)
+          (mark-side (last filled) :end))
+      content)))
+
 (defn- text [node]
-  {:kind :text :content (children node)})
+  {:kind :text :content (sides (children node))})
 
 (defn- paragraph [node]
   (if (photo? node) (photo node) (text node)))

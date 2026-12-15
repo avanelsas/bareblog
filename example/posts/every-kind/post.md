@@ -28,6 +28,14 @@ A numbered list that starts at three:
 4. Turn it into blocks.
 5. Show the blocks.
 
+![The harbour at dawn](harbour.svg) A picture that opens a paragraph stands at its left, and
+the text runs along it and on into the paragraphs after it, until a block that stands apart
+from the text, such as a heading or a photo, starts below it.
+
+A picture that ends a paragraph stands at its right. Only a picture wider than 160 pixels
+stands beside the text: a smaller one, such as the boat above, stays in its line. On a narrow
+screen a picture beside the text is shown across it instead. ![The harbour at dusk](harbour.svg)
+
 A photo, with a caption written as the title of the picture:
 
 ![The harbour at dawn, with a boat on the water](harbour.svg "The harbour at dawn")
