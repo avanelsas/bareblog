@@ -44,6 +44,26 @@
   (testing "an image beside text stays in its text block"
     (is (= [{:kind :text :content ["See " {:kind :image :src "a.png" :alt "a map"} " here."]}]
            (blocks "See ![a map](a.png) here."))))
+  (testing "an image that opens a paragraph of text stands at its start"
+    (is (= [{:kind :text :content [{:kind :image :src "a.png" :alt "a map" :side :start} " Here."]}]
+           (blocks "![a map](a.png) Here."))))
+  (testing "an image that ends a paragraph of text stands at its end"
+    (is (= [{:kind :text :content ["Here. " {:kind :image :src "a.png" :alt "a map" :side :end}]}]
+           (blocks "Here. ![a map](a.png)"))))
+  (testing "a paragraph of images and no words marks none"
+    (is (= [{:kind :text :content [{:kind :image :src "a.png" :alt "a"} " " {:kind :image :src "b.png" :alt "b"}]}]
+           (blocks "![a](a.png) ![b](b.png)"))))
+  (testing "a line break is no words"
+    (is (= [] (keep :side (:content (first (blocks "![a](a.png)  \n![b](b.png)")))))))
+  (testing "words in emphasis are words"
+    (is (= [:start] (keep :side (:content (first (blocks "![a](a.png) *Here.*")))))))
+  (testing "an image in a paragraph of words stands at its start, and another at its end"
+    (is (= [:start :end]
+           (keep :side (:content (first (blocks "![a](a.png) Here. ![b](b.png)")))))))
+  (testing "an image in a link stands nowhere"
+    (is (= [{:kind :text :content [{:kind :link :href "b" :content [{:kind :image :src "a.png" :alt "a map"}]}
+                                   " here."]}]
+           (blocks "[![a map](a.png)](b) here."))))
   (testing "a node that BareBlog has no kind for yet says what it is, with its plain text"
     (is (= [{:kind :unknown :type :todo-list :text "todo"}]
            (blocks "- [ ] todo"))))
